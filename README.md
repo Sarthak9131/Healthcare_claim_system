@@ -122,6 +122,36 @@ Start the API:
 python -m uvicorn claims_processing_cx.api:app --host 127.0.0.1 --port 8000
 ```
 
+### Run the Gemini Live voice agent with ADK Web
+
+ADK Web is a local development/demo interface, not a production server. The
+voice agent uses `gemini-3.8-live` through Google AI Studio and calls the
+existing deterministic claims pipeline after checking a synthetic member ID
+and date of birth. This is a Gemini Live/ADK voice agent, not a deployed
+Dialogflow CX agent. Use synthetic data only; spoken input is sent to Google's
+model service.
+
+Install the voice extra and create a local environment file:
+
+```powershell
+python -m pip install -e ".[dev,voice]"
+Copy-Item .env.example .env
+```
+
+Add your Google AI Studio API key to `.env` as `GOOGLE_API_KEY`. Keep `.env`
+local and never commit or share the key. From the project root, run:
+
+```powershell
+$env:SSL_CERT_FILE = (python -m certifi)
+adk web --no-reload --host 127.0.0.1 --port 8000 .
+```
+
+Open `http://localhost:8000`, select `claims_voice_agent`, and use the
+microphone button. The native-audio model is voice-first; ADK Web does not
+support text chat with this model. A safe synthetic example is claim
+`SYN-CLAIM-00002`, member `SYN-MEMBER-0002`, date of birth `1982-03-03`.
+The tool returns no claim details when identity verification fails.
+
 The mock API exposes:
 
 | Route | Purpose |

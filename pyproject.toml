@@ -16,6 +16,7 @@ dependencies = [
 
 [project.optional-dependencies]
 cloud = ["google-cloud-dialogflow-cx>=1.0"]
+voice = ["google-adk>=1.0"]
 dev = [
   "httpx>=0.27",
   "mypy>=1.13",

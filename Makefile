@@ -1,7 +1,7 @@
-.PHONY: install test eval demo serve
+.PHONY: install test eval demo serve serve-voice
 
 install:
-	python -m pip install -e ".[dev]"
+	python -m pip install -e ".[dev,voice]"
 
 test:
 	python -m pytest tests --cov=claims_processing_cx --cov-report=term-missing \
@@ -16,3 +16,6 @@ demo:
 
 serve:
 	python -m uvicorn claims_processing_cx.api:app --host 127.0.0.1 --port 8000
+
+serve-voice:
+	adk web --no-reload --host 127.0.0.1 --port 8000 .
